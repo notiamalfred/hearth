@@ -1,0 +1,53 @@
+[package]
+name = "hearth"
+version = "0.1.0"
+edition = "2024"
+description = "Hearth — a Rust-only native desktop AI chat client"
+license = "MIT"
+rust-version = "1.95"
+
+[lib]
+name = "hearth"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hearth"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow", "wayland", "x11"] }
+egui = "0.38.1"
+egui_extras = { version = "0.38.1", features = ["syntect"] }
+pulldown-cmark = { version = "0.13.6", default-features = false }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+resvg = "0.51.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+thiserror = "2"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+dirs = "7"
+time = { version = "0.3", features = ["formatting"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+futures-util = "0.3"
+base64 = "0.22"
+mime_guess = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+arboard = "3"
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "tokio"] }
+miniaudio = { package = "om-fork-miniaudio", version = "0.12.2", default-features = false, features = ["ma-log-level-error"] }
+hound = "3.5"
+tokio-tungstenite = { version = "0.24", default-features = false, features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
+notify-rust = "4.19"
+ksni = { version = "0.3.9", features = ["blocking"] }
+x11rb = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+egui_kittest = "0.38.1"
+
+[profile.release]
+opt-level = 2
+strip = true
